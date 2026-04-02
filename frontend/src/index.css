@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-ink-900 bg-ink-50;
+  }
+
+  .dark body {
+    @apply text-white bg-ink-950;
+  }
+
+  ::selection {
+    @apply bg-amber-200 text-ink-900;
+  }
+
+  .dark ::selection {
+    @apply bg-amber-800 text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-300 dark:bg-ink-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400 dark:bg-ink-600;
+  }
+}
+
+@layer utilities {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Prose overrides for thread content */
+.prose p { margin-bottom: 0.5rem; }
+.prose p:last-child { margin-bottom: 0; }
+.prose pre { @apply bg-ink-100 dark:bg-ink-800 rounded-lg p-3 text-xs font-mono overflow-x-auto; }
+.prose code { @apply bg-ink-100 dark:bg-ink-800 px-1.5 py-0.5 rounded text-xs font-mono; }
+.prose a { @apply text-amber-600 hover:underline; }
+.prose blockquote { @apply border-l-2 border-amber-400 pl-4 italic text-ink-600 dark:text-ink-400; }
